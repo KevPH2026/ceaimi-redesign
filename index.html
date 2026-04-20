@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>埃米 AIMI - 每个外贸人的 AI 营销队友</title>
+    <style>
+        :root {
+            --primary: #C8923A;
+            --primary-dark: #A07020;
+            --bg-cream: #FAF7F2;
+            --bg-white: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #666666;
+            --text-tertiary: #888888;
+            --border: #E8E4DE;
+            --success: #2D9D5A;
+            --danger: #E25555;
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            background: var(--bg-white);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Header */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+        .header-inner {
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 22px; font-weight: 700; color: var(--primary);
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 14px; font-weight: 700;
+        }
+        nav { display: flex; gap: 36px; }
+        nav a {
+            text-decoration: none; color: var(--text-secondary); font-size: 15px;
+            transition: color 0.2s; font-weight: 400;
+        }
+        nav a:hover { color: var(--primary); }
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .header-actions a { text-decoration: none; color: var(--text-secondary); font-size: 15px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 10px 28px; border-radius: 8px; font-size: 15px; font-weight: 500;
+            cursor: pointer; transition: all 0.2s; border: none; text-decoration: none;
+        }
+        .btn-primary {
+            background: var(--primary); color: white;
+        }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+        .btn-outline {
+            background: transparent; color: var(--primary); border: 1px solid var(--primary);
+        }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .btn-white {
+            background: white; color: var(--primary);
+        }
+        .btn-white:hover { background: var(--bg-cream); }
+        .btn-ghost {
+            background: transparent; color: white; border: 1px solid rgba(255,255,255,0.4);
+        }
+        .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+        /* Hero */
+        .hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(180deg, var(--bg-cream) 0%, #FFF 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .hero-badge {
+            display: inline-block; padding: 6px 16px; background: rgba(200,146,58,0.1);
+            color: var(--primary-dark); font-size: 13px; font-weight: 500;
+            border-radius: 20px; margin-bottom: 20px; letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: 48px; font-weight: 700; line-height: 1.2;
+            margin-bottom: 20px; color: var(--text-primary);
+        }
+        .hero h1 span { color: var(--primary); }
+        .hero-desc {
+            font-size: 18px; color: var(--text-secondary); line-height: 1.7;
+            margin-bottom: 16px; max-width: 520px;
+        }
+        .hero-trust {
+            font-size: 14px; color: var(--text-tertiary); margin-bottom: 32px;
+        }
+        .hero-trust strong { color: var(--primary); font-weight: 600; }
+        .hero-form {
+            display: flex; flex-direction: column; gap: 12px; max-width: 440px;
+        }
+        .form-row { display: flex; gap: 12px; }
+        .form-row .input { flex: 1; }
+        .input {
+            padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px;
+            font-size: 15px; outline: none; transition: border-color 0.2s; width: 100%;
+        }
+        .input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(200,146,58,0.1); }
+        .hero-form .btn { width: 100%; padding: 14px; font-size: 16px; }
+        .form-note {
+            font-size: 12px; color: var(--text-tertiary); margin-top: 4px;
+        }
+        .form-note a { color: var(--primary); }
+        .hero-visual {
+            position: relative; display: flex; align-items: center; justify-content: center;
+        }
+        .hero-visual-box {
+            width: 480px; height: 400px; position: relative;
+        }
+        /* 3D clay-style decorative elements */
+        .clay-globe {
+            position: absolute; width: 280px; height: 280px;
+            background: linear-gradient(135deg, #F5E6D3, #E8D5C0);
+            border-radius: 50%; top: 40px; left: 80px;
+            box-shadow: inset -20px -20px 40px rgba(0,0,0,0.05), 20px 30px 60px rgba(160,112,32,0.15);
+        }
+        .clay-globe::before {
+            content: ''; position: absolute; width: 200px; height: 200px;
+            background: linear-gradient(135deg, #F0DFC8, #E5D2B8);
+            border-radius: 50%; top: 30px; left: 30px;
+        }
+        .clay-icon {
+            position: absolute; display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+        .clay-icon.heart { width: 60px; height: 60px; background: #FFE4E1; top: 20px; right: 60px; font-size: 28px; }
+        .clay-icon.chat { width: 70px; height: 70px; background: #FFF8DC; top: 140px; right: 20px; font-size: 30px; }
+        .clay-icon.like { width: 55px; height: 55px; background: #E8F5E9; bottom: 80px; right: 80px; font-size: 24px; }
+        .clay-icon.play { width: 65px; height: 65px; background: #FFF3E0; bottom: 40px; left: 100px; font-size: 28px; }
+        .clay-icon.share { width: 50px; height: 50px; background: #F3E5F5; top: 100px; left: 20px; font-size: 22px; }
+
+        /* Trust Bar */
+        .trust-bar {
+            padding: 48px 0; background: var(--bg-white); border-bottom: 1px solid var(--border);
+        }
+        .trust-grid {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; text-align: center;
+        }
+        .trust-item .number {
+            font-size: 32px; font-weight: 700; color: var(--primary); line-height: 1;
+            margin-bottom: 8px;
+        }
+        .trust-item .label {
+            font-size: 14px; color: var(--text-secondary);
+        }
+
+        /* Section Commons */
+        .section { padding: 80px 0; }
+        .section-title {
+            text-align: center; margin-bottom: 16px;
+        }
+        .section-title h2 {
+            font-size: 36px; font-weight: 600; color: var(--text-primary);
+        }
+        .section-subtitle {
+            text-align: center; font-size: 18px; color: var(--text-secondary);
+            margin-bottom: 48px;
+        }
+
+        /* Features */
+        .features { background: var(--bg-cream); }
+        .feature-tabs {
+            display: flex; justify-content: center; gap: 8px; margin-bottom: 48px; flex-wrap: wrap;
+        }
+        .feature-tab {
+            padding: 10px 20px; border-radius: 8px; font-size: 15px;
+            background: transparent; border: 1px solid transparent; cursor: pointer;
+            color: var(--text-secondary); transition: all 0.2s; font-weight: 400;
+        }
+        .feature-tab:hover { background: rgba(200,146,58,0.08); color: var(--primary); }
+        .feature-tab.active {
+            background: white; color: var(--primary); border-color: var(--border);
+            font-weight: 500; box-shadow: var(--shadow);
+        }
+        .feature-content {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+            background: white; border-radius: 16px; padding: 48px;
+            box-shadow: var(--shadow); border: 1px solid var(--border);
+        }
+        .feature-visual {
+            background: var(--bg-cream); border-radius: 12px; height: 320px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 80px; color: var(--primary);
+        }
+        .feature-text h3 {
+            font-size: 24px; font-weight: 600; margin-bottom: 12px;
+        }
+        .feature-text p {
+            font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px;
+        }
+        .feature-list { list-style: none; }
+        .feature-list li {
+            padding: 8px 0; padding-left: 28px; position: relative;
+            color: var(--text-secondary); font-size: 15px;
+        }
+        .feature-list li::before {
+            content: '✓'; position: absolute; left: 0; top: 8px;
+            color: var(--success); font-weight: 700;
+        }
+
+        /* Compare */
+        .compare-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+        }
+        .compare-card {
+            background: var(--bg-cream); border-radius: 16px; padding: 40px;
+            border: 1px solid var(--border);
+        }
+        .compare-card.aimi {
+            background: linear-gradient(135deg, rgba(200,146,58,0.06), rgba(200,146,58,0.02));
+            border-color: rgba(200,146,58,0.2);
+        }
+        .compare-header {
+            display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+        }
+        .compare-icon {
+            width: 44px; height: 44px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+        }
+        .compare-card.traditional .compare-icon { background: #FFEBEE; }
+        .compare-card.aimi .compare-icon { background: rgba(200,146,58,0.15); }
+        .compare-header h3 { font-size: 20px; font-weight: 600; }
+        .compare-list { list-style: none; }
+        .compare-list li {
+            padding: 12px 0; border-bottom: 1px solid var(--border);
+            display: flex; align-items: flex-start; gap: 10px;
+            font-size: 15px; color: var(--text-secondary);
+        }
+        .compare-list li:last-child { border-bottom: none; }
+        .compare-list .mark { font-size: 16px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+        .mark.bad { color: var(--danger); }
+        .mark.good { color: var(--success); }
+
+        /* Cases */
+        .cases { background: var(--bg-cream); }
+        .cases-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+        }
+        .case-card {
+            background: white; border-radius: 16px; padding: 36px;
+            box-shadow: var(--shadow); border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .case-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+        .case-quote {
+            font-size: 18px; font-style: italic; color: var(--text-primary);
+            margin-bottom: 20px; line-height: 1.6;
+        }
+        .case-company {
+            font-size: 14px; color: var(--text-tertiary); margin-bottom: 16px;
+        }
+        .case-metric {
+            display: inline-block; padding: 8px 16px;
+            background: rgba(200,146,58,0.1); color: var(--primary-dark);
+            border-radius: 20px; font-size: 14px; font-weight: 600;
+        }
+
+        /* Use Cases */
+        .usecases-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+        }
+        .usecase-item {
+            text-align: center; padding: 36px 24px;
+            background: var(--bg-cream); border-radius: 16px;
+            border: 1px solid var(--border); transition: all 0.2s;
+        }
+        .usecase-item:hover {
+            border-color: var(--primary); transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .usecase-icon {
+            width: 60px; height: 60px; border-radius: 14px;
+            background: rgba(200,146,58,0.1); color: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px; margin: 0 auto 16px;
+        }
+        .usecase-item h4 {
+            font-size: 17px; font-weight: 600; margin-bottom: 8px;
+        }
+        .usecase-item p {
+            font-size: 14px; color: var(--text-secondary); line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 80px 0; text-align: center;
+        }
+        .cta-section h2 {
+            font-size: 32px; color: white; font-weight: 600; margin-bottom: 12px;
+        }
+        .cta-section p {
+            font-size: 18px; color: rgba(255,255,255,0.85); margin-bottom: 32px;
+        }
+        .cta-buttons { display: flex; justify-content: center; gap: 16px; }
+
+        /* Footer */
+        footer {
+            background: var(--text-primary); color: rgba(255,255,255,0.6);
+            padding: 60px 0 24px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 48px; margin-bottom: 48px;
+        }
+        .footer-brand .logo { color: white; margin-bottom: 12px; }
+        .footer-brand p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.5); }
+        .footer-col h4 {
+            color: white; font-size: 15px; font-weight: 600; margin-bottom: 16px;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 10px; }
+        .footer-col a {
+            color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover { color: var(--primary); }
+        .footer-contact p { font-size: 14px; margin-bottom: 6px; color: rgba(255,255,255,0.5); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 13px; color: rgba(255,255,255,0.35);
+        }
+        .footer-bottom a { color: rgba(255,255,255,0.35); text-decoration: none; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; }
+            .hero-visual { display: none; }
+            .trust-grid { grid-template-columns: repeat(3, 1fr); }
+            .feature-content { grid-template-columns: 1fr; }
+            .cases-grid { grid-template-columns: 1fr; }
+            .usecases-grid { grid-template-columns: repeat(2, 1fr); }
+            .compare-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero h1 { font-size: 32px; }
+            .trust-grid { grid-template-columns: repeat(2, 1fr); }
+            .usecases-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+        }
+
+        /* WeChat Float */
+        .wechat-float {
+            position: fixed; right: 24px; bottom: 100px;
+            width: 56px; height: 56px; border-radius: 50%;
+            background: var(--success); color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; box-shadow: 0 4px 16px rgba(45,157,90,0.4);
+            cursor: pointer; z-index: 999; transition: transform 0.2s;
+        }
+        .wechat-float:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="container header-inner">
+        <a href="#" class="logo">
+            <div class="logo-icon">A</div>
+            <span>AIMI 埃米</span>
+        </a>
+        <nav>
+            <a href="#">首页</a>
+            <a href="#">产品介绍</a>
+            <a href="#">客户案例</a>
+            <a href="#">版本价格</a>
+            <a href="#">外贸干货</a>
+            <a href="#">关于我们</a>
+        </nav>
+        <div class="header-actions">
+            <a href="#">登录</a>
+            <a href="#" class="btn btn-primary">立即体验</a>
+        </div>
+    </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-content">
+            <div class="hero-badge">AI驱动的海外客户获取系统</div>
+            <h1>每个外贸人的 <span>AI 营销队友</span></h1>
+            <p class="hero-desc">埃米（AIMI）不卖工具，与您的客户增长结果直接绑定。从品牌建立、内容曝光、客户触达到跟进转化，全流程 AI 助力您完成。</p>
+            <p class="hero-trust">
+                <strong>3年</strong> 深耕社媒营销 · 
+                <strong>1,000+</strong> 中国外贸企业共同选择 · 
+                <strong>190+</strong> 国家与地区覆盖
+            </p>
+            <div class="hero-form">
+                <div class="form-row">
+                    <input type="tel" class="input" placeholder="请输入手机号">
+                    <input type="text" class="input" placeholder="验证码" style="width:120px;flex:none;">
+                </div>
+                <input type="text" class="input" placeholder="请填写公司全称">
+                <button class="btn btn-primary">获取专属方案</button>
+                <p class="form-note">
+                    点击按钮即表示已阅读并同意<a href="#">《服务协议》</a>和<a href="#">《隐私政策》</a>
+                </p>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-visual-box">
+                <div class="clay-globe"></div>
+                <div class="clay-icon heart">💖</div>
+                <div class="clay-icon chat">💬</div>
+                <div class="clay-icon like">👍</div>
+                <div class="clay-icon play">▶️</div>
+                <div class="clay-icon share">🔗</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Bar -->
+<section class="trust-bar">
+    <div class="container">
+        <div class="trust-grid">
+            <div class="trust-item">
+                <div class="number">1,000+</div>
+                <div class="label">企业信任选择</div>
+            </div>
+            <div class="trust-item">
+                <div class="number">190+</div>
+                <div class="label">国家与地区覆盖</div>
+            </div>
+            <div class="trust-item">
+                <div class="number">30,000+</div>
+                <div class="label">每日采购信号捕捉</div>
+            </div>
+            <div class="trust-item">
+                <div class="number">7</div>
+                <div class="label">大主流媒体平台</div>
+            </div>
+            <div class="trust-item">
+                <div class="number">280%</div>
+                <div class="label">客户平均月询盘增幅</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="section features">
+    <div class="container">
+        <div class="section-title"><h2>AIMI 核心能力</h2></div>
+        <p class="section-subtitle">从品牌到转化，打造端到端增长飞轮</p>
+        <div class="feature-tabs">
+            <div class="feature-tab active">智能品牌塑造</div>
+            <div class="feature-tab">AI 内容引擎</div>
+            <div class="feature-tab">全球客户触达</div>
+            <div class="feature-tab">智能销售跟进</div>
+            <div class="feature-tab">数据增长诊断</div>
+            <div class="feature-tab">企业知识库</div>
+        </div>
+        <div class="feature-content">
+            <div class="feature-visual">🎨</div>
+            <div class="feature-text">
+                <h3>AI 为您定制品牌形象与推广方案</h3>
+                <p>您的企业专属品牌形象，从 Logo 设计、品牌语言到社媒主页美化，AI 一键生成。让全球买家第一眼就记住您的专业与可信。</p>
+                <ul class="feature-list">
+                    <li>品牌视觉识别与调性一致性检查</li>
+                    <li>多语言品牌故事自动生成</li>
+                    <li>社媒平台主页专业美化</li>
+                    <li>行业竞品品牌对比分析</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Compare -->
+<section class="section" style="background:#fff;">
+    <div class="container">
+        <div class="section-title"><h2>为什么 AIMI 比传统 SaaS 更能带来增长</h2></div>
+        <p class="section-subtitle">结果导向，而非工具堆砌</p>
+        <div class="compare-grid">
+            <div class="compare-card traditional">
+                <div class="compare-header">
+                    <div class="compare-icon">❌</div>
+                    <h3>传统 SaaS 工具</h3>
+                </div>
+                <ul class="compare-list">
+                    <li><span class="mark bad">✕</span>需购买多个工具，成本高且难整合</li>
+                    <li><span class="mark bad">✕</span>工具之间数据割裂，无法形成完整闭环</li>
+                    <li><span class="mark bad">✕</span>操作复杂，需要专业团队维护</li>
+                    <li><span class="mark bad">✕</span>与询盘结果无关，无法直接带来增长</li>
+                </ul>
+            </div>
+            <div class="compare-card aimi">
+                <div class="compare-header">
+                    <div class="compare-icon">✅</div>
+                    <h3 style="color:var(--primary);">AIMI 整体解决方案</h3>
+                </div>
+                <ul class="compare-list">
+                    <li><span class="mark good">✓</span>一站式解决方案，无需整合多个工具</li>
+                    <li><span class="mark good">✓</span>端到端数据闭环，从曝光到成交全流程覆盖</li>
+                    <li><span class="mark good">✓</span>AI 自动执行，无需专业团队维护</li>
+                    <li><span class="mark good">✓</span>结果导向，使用越多增长效果越明显</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:40px;">
+            <a href="#" class="btn btn-primary">免费试用 AIMI</a>
+        </div>
+    </div>
+</section>
+
+<!-- Cases -->
+<section class="section cases">
+    <div class="container">
+        <div class="section-title"><h2>真实客户，真实增长</h2></div>
+        <p class="section-subtitle">埃米 AIMI 已帮助多行业外贸企业获得持续稳定的海外询盘</p>
+        <div class="cases-grid">
+            <div class="case-card">
+                <div class="case-quote">"第一次靠社媒获得真实客户，而不是水链接。"</div>
+                <div class="case-company">某建筑设备制造商</div>
+                <span class="case-metric">月询盘 +280%</span>
+            </div>
+            <div class="case-card">
+                <div class="case-quote">"过去 0 客户，现在几十条询盘进来，团队都惊讶了。"</div>
+                <div class="case-company">某电子元件企业</div>
+                <span class="case-metric">首月新增 37 条询盘</span>
+            </div>
+            <div class="case-card">
+                <div class="case-quote">"每天自动增长，省心到不敢相信，成交周期短了很多。"</div>
+                <div class="case-company">某挖掘机厂</div>
+                <span class="case-metric">成交周期缩短 40%</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Use Cases -->
+<section class="section" style="background:#fff;">
+    <div class="container">
+        <div class="section-title"><h2>上手零门槛，人人都能用</h2></div>
+        <p class="section-subtitle">AIMI 自动完成 80%+的工作，您只需负责收客户</p>
+        <div class="usecases-grid">
+            <div class="usecase-item">
+                <div class="usecase-icon">👨‍💼</div>
+                <h4>没有经验也能做社媒</h4>
+                <p>自动生成内容、自动排程、自动获取曝光，没有经验也能做社媒。</p>
+            </div>
+            <div class="usecase-item">
+                <div class="usecase-icon">🌐</div>
+                <h4>无需专业海外团队</h4>
+                <p>AI 自动找潜在买家、自动打标签、自动外联，询盘真实可查。</p>
+            </div>
+            <div class="usecase-item">
+                <div class="usecase-icon">🎤</div>
+                <h4>不懂外语也能用</h4>
+                <p>无需广告投放、无需团队、无需懂英语，AI 帮您做所有您做不到的事。</p>
+            </div>
+            <div class="usecase-item">
+                <div class="usecase-icon">📈</div>
+                <h4>用数据说话</h4>
+                <p>实时增长诊断、竞品监控、转化分析，每一步都有数据支撑。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <h2>中国 100,000+ 中小外贸企业正在向 AI 驱动增长转型</h2>
+        <p>现在，就是您向全球客户迈出的第一步</p>
+        <div class="cta-buttons">
+            <a href="#" class="btn btn-white">免费试用</a>
+            <a href="#" class="btn btn-ghost">联系售前顾问</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon">A</div>
+                    <span>AIMI 埃米</span>
+                </div>
+                <p>每个外贸人的 AI 营销队友<br>与您的客户增长结果直接绑定</p>
+            </div>
+            <div class="footer-col">
+                <h4>产品</h4>
+                <ul>
+                    <li><a href="#">AIMI 营销引擎</a></li>
+                    <li><a href="#">AIMI 销售助理</a></li>
+                    <li><a href="#">AIMI 数据中心</a></li>
+                    <li><a href="#">AIMI 知识库</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>外贸干货</h4>
+                <ul>
+                    <li><a href="#">社媒营销指南</a></li>
+                    <li><a href="#">产品视频</a></li>
+                    <li><a href="#">白皮书下载</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="#">公司介绍</a></li>
+                    <li><a href="#">媒体报道</a></li>
+                    <li><a href="#">人才招聘</a></li>
+                    <li><a href="#">安全中心</a></li>
+                </ul>
+            </div>
+            <div class="footer-col footer-contact">
+                <h4>联系我们</h4>
+                <p>电话：400-xxx-xxxx</p>
+                <p>工作日：9:00-19:00</p>
+                <p>邮箱：support@ceaimi.com</p>
+                <p>微信：AIMI小助手</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>Copyright © 2024 中企动力跨境（北京）网络科技有限公司 版权所有</span>
+            <span><a href="#">京ICP备2024041907号-5</a></span>
+        </div>
+    </div>
+</footer>
+
+<div class="wechat-float">💚</div>
+
+<script>
+    // Simple tab switching for features
+    const tabs = document.querySelectorAll('.feature-tab');
+    const featureData = [
+        { icon: '🎨', title: 'AI 为您定制品牌形象与推广方案', desc: '您的企业专属品牌形象，从 Logo 设计、品牌语言到社媒主页美化，AI 一键生成。让全球买家第一眼就记住您的专业与可信。', items: ['品牌视觉识别与调性一致性检查', '多语言品牌故事自动生成', '社媒平台主页专业美化', '行业竞品品牌对比分析'] },
+        { icon: '✍️', title: 'AI 多语言内容生成与智能发布', desc: '一键生成适配全球 7 大媒体平台的优质内容，自动调整语气和格式。无需专业文案，内容不断流。', items: ['智能文案一键生成', '多平台自动适配', '最佳发布时间推荐', '内容效果追踪分析'] },
+        { icon: '🌍', title: '全球潜在买家智能触达', desc: '覆盖 190+ 国家与地区，每日捕捉 30,000+ 采购信号。AI 自动识别最有价值的客户并主动触达。', items: ['实时采购意图捕捉', '智能客户画像构建', '自动外联与跟进', '多语言沟通支持'] },
+        { icon: '🤝', title: '智能销售跟进与成交加速', desc: 'AI 销售助理自动管理客户跟进，提醒最佳联系时机，生成个性化跟进话术，缩短成交周期。', items: ['客户分级与标签管理', '智能跟进提醒', '个性化话术生成', '成交预测与推荐'] },
+        { icon: '📊', title: '数据增长诊断与竞品监控', desc: '实时监控营销效果，智能诊断增长瓶颈，对比行业竞品动态，让每一步投入都有数据回报。', items: ['实时数据仪表板', '增长瓶颈智能诊断', '行业竞品监控', 'ROI 自动核算'] },
+        { icon: '📚', title: '企业独立 AI 知识库', desc: '您的企业专属知识库，越用越懂您的业务、产品和客户。AI 基于知识库生成更准确、更专业的营销内容。', items: ['企业资料自动学习', '产品知识图谱', '客户沟通记录分析', '持续进化与优化'] }
+    ];
+    tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const data = featureData[idx];
+            document.querySelector('.feature-visual').textContent = data.icon;
+            document.querySelector('.feature-text h3').textContent = data.title;
+            document.querySelector('.feature-text p').textContent = data.desc;
+            const list = document.querySelector('.feature-list');
+            list.innerHTML = data.items.map(item => `<li>${item}</li>`).join('');
+        });
+    });
+</script>
+
+</body>
+</html>
